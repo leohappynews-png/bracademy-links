@@ -36,7 +36,7 @@ footer{margin-top:26px;color:#777;font-size:.75rem}
 
   <!-- BLOCO DA TURMA. 30/11/2026, palavras do Sir: "data a confirmar, voltamos em janeiro! Bom fim de ano a todos".
        Sem data escrita = sem trava de data. Ao abrir nova turma: pôr a data aqui E recolocar a trava (ver histórico do gh-pages). -->
-  <section class="promo" id="turma">
+  <section class="promo" id="turma" data-funil-preco>
     <span class="tag">PRÓXIMA TURMA</span>
     <div class="price" style="font-size:1.4rem">Data a confirmar</div>
     <p>Voltamos em janeiro! Bom fim de ano a todos.</p>
@@ -59,13 +59,60 @@ footer{margin-top:26px;color:#777;font-size:.75rem}
     <p>A BR Academy é a <strong style="color:var(--text)">primeira e maior empresa de treinamento de bar staff focada em brasileiros</strong>.</p>
   </section>
 
-  <a class="btn wa" id="wa" href="https://wa.me/353830190576?text=Oi!%20Vim%20do%20Instagram%20e%20quero%20ser%20avisado%20da%20pr%C3%B3xima%20turma%20de%20Bar%20Staff%20(janeiro)." rel="noopener">Falar no WhatsApp</a>
-  <p class="num">Se o botão não abrir, chame no WhatsApp: <a href="tel:+353830190576">083 019 0576</a></p>
+  <a class="btn wa" id="wa" data-funil="whatsapp" data-funil-tipo="link" href="https://wa.me/353830190576?text=Oi!%20Vim%20do%20Instagram%20e%20quero%20ser%20avisado%20da%20pr%C3%B3xima%20turma%20de%20Bar%20Staff%20(janeiro)." rel="noopener">Falar no WhatsApp</a>
+  <p class="num">Se o botão não abrir, chame no WhatsApp: <a data-funil="telefone" data-funil-tipo="link" href="tel:+353830190576">083 019 0576</a></p>
   <br>
-  <a class="btn ig" href="https://www.instagram.com/bracademy.ie/" rel="noopener">Voltar ao Instagram</a>
+  <a class="btn ig" data-funil="instagram" data-funil-tipo="link" href="https://www.instagram.com/bracademy.ie/" rel="noopener">Voltar ao Instagram</a>
 
   <footer>BR Academy · Dublin, Irlanda</footer>
 </main>
+
+<!-- FUNIL v1 (Igor 30/11): conta visita/rolagem/clique sem cookie e sem dado pessoal.
+     Nunca segura o clique: o link segue direto; se o contador cair, nada muda para quem clica.
+     Origem pela URL: ?c=bio / ?c=story / ?c=reel. Copia fiel de funil.js.
+     Base: gh-pages lido em 30/11/2026 19:07 UTC ("Data a confirmar. Voltamos em janeiro!", sem script de data).
+     O que mudou em relacao ao gh-pages: so os atributos data-funil* (turma, WhatsApp, telefone, Instagram) e este script. -->
+<script data-produto="bra" data-pagina="bio">
+(function (w, d) {
+  try {
+    var U = 'https://n8n.srv1031906.hstgr.cloud/webhook/funil-v1';
+    var s = d.currentScript || {};
+    var at = function (n) { return (s.getAttribute && s.getAttribute(n)) || ''; };
+    var limpa = function (v, n) { return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, n); };
+    var P = limpa(at('data-produto'), 24) || 'geral';
+    var PG = String(at('data-pagina')).toLowerCase().replace(/[^a-z0-9_\/-]/g, '').slice(0, 40);
+    var O = 'direto';
+    try { O = limpa(new URLSearchParams(w.location.search).get('c'), 24) || 'direto'; } catch (e) {}
+    var manda = function (ev, alvo) {
+      try {
+        var q = '?e=' + ev + '&p=' + P + '&o=' + O + (PG ? '&pg=' + encodeURIComponent(PG) : '') + (alvo ? '&a=' + limpa(alvo, 24) : '');
+        if (w.navigator.sendBeacon && w.navigator.sendBeacon(U + q)) return;
+        if (w.fetch) w.fetch(U + q, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function () {});
+      } catch (e) {}
+    };
+    w.auraFunil = manda;
+    manda('visita_pagina');
+    var meio = false;
+    w.addEventListener('scroll', function () {
+      if (meio) return;
+      var h = d.documentElement;
+      if ((h.scrollTop + w.innerHeight) / Math.max(h.scrollHeight, 1) >= 0.5) { meio = true; manda('rolou_50'); }
+    }, { passive: true });
+    var preco = d.querySelector('[data-funil-preco]');
+    if (preco && 'IntersectionObserver' in w) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (x) { if (x.isIntersecting) { manda('rolou_preco'); io.disconnect(); } });
+      });
+      io.observe(preco);
+    }
+    d.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('[data-funil]') : null;
+      if (!el) return;
+      manda(el.getAttribute('data-funil-tipo') === 'link' ? 'clique_link' : 'clicou_botao', el.getAttribute('data-funil'));
+    }, true);
+  } catch (e) {}
+})(window, document);
+</script>
 
 </body>
 </html>
