@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BR Academy | Curso de Bar Staff em Dublin</title>
-<meta name="description" content="Curso de Bar Staff em Dublin para brasileiros, dentro de um pub de verdade. Certificado e apostila. Turma domingo, 29/11/2026: de €150 por €90.">
+<meta name="description" content="Curso de Bar Staff em Dublin para brasileiros, dentro de um pub de verdade. Certificado e apostila. Próxima turma: data a confirmar, voltamos em janeiro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -34,13 +34,13 @@ footer{margin-top:26px;color:#777;font-size:.75rem}
   <h1>BR Academy</h1>
   <p class="sub">Curso de Bar Staff em Dublin</p>
 
-  <!-- BLOCO DA TURMA. Trava de data: o script no fim da página troca este bloco
-       a partir de 30/11/2026 (hora de Dublin). Para abrir nova turma, editar TURMA_FIM e o bloco. -->
+  <!-- BLOCO DA TURMA. 30/11/2026, palavras do Sir: "data a confirmar, voltamos em janeiro! Bom fim de ano a todos".
+       Sem data escrita = sem trava de data. Ao abrir nova turma: pôr a data aqui E recolocar a trava (ver histórico do gh-pages). -->
   <section class="promo" id="turma">
-    <span class="tag">PROMOÇÃO DE NOVEMBRO</span>
-    <div class="price"><span class="old">€150</span>€90</div>
-    <p>Curso presencial de Bar Staff em Dublin</p>
-    <p style="margin-top:8px"><strong style="color:var(--text)">Turma: domingo, 29 de novembro de 2026</strong></p>
+    <span class="tag">PRÓXIMA TURMA</span>
+    <div class="price" style="font-size:1.4rem">Data a confirmar</div>
+    <p>Voltamos em janeiro! Bom fim de ano a todos.</p>
+    <p style="margin-top:8px">Curso presencial de Bar Staff em Dublin. Chame no WhatsApp e garanta seu aviso da próxima turma.</p>
   </section>
 
   <section class="promo list">
@@ -59,7 +59,7 @@ footer{margin-top:26px;color:#777;font-size:.75rem}
     <p>A BR Academy é a <strong style="color:var(--text)">primeira e maior empresa de treinamento de bar staff focada em brasileiros</strong>.</p>
   </section>
 
-  <a class="btn wa" id="wa" href="https://wa.me/353830190576?text=Oi!%20Vim%20do%20Instagram%20e%20quero%20a%20vaga%20na%20turma%20de%2029%2F11%20(%E2%82%AC90)." rel="noopener">Falar no WhatsApp</a>
+  <a class="btn wa" id="wa" href="https://wa.me/353830190576?text=Oi!%20Vim%20do%20Instagram%20e%20quero%20ser%20avisado%20da%20pr%C3%B3xima%20turma%20de%20Bar%20Staff%20(janeiro)." rel="noopener">Falar no WhatsApp</a>
   <p class="num">Se o botão não abrir, chame no WhatsApp: <a href="tel:+353830190576">083 019 0576</a></p>
   <br>
   <a class="btn ig" href="https://www.instagram.com/bracademy.ie/" rel="noopener">Voltar ao Instagram</a>
@@ -67,38 +67,5 @@ footer{margin-top:26px;color:#777;font-size:.75rem}
   <footer>BR Academy · Dublin, Irlanda</footer>
 </main>
 
-<script>
-/* TRAVA DE DATA: depois de 29/11/2026 o bloco da turma e o texto do WhatsApp deixam de falar da turma.
-   Usa a data de Dublin (não a do celular da pessoa). Vale a partir de 30/11/2026. */
-(function () {
-  var TURMA_FIM = "2026-11-30"; // primeiro dia em que a turma de 29/11 já passou
-  var hoje;
-  try {
-    hoje = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Dublin" }); // AAAA-MM-DD
-  } catch (e) {
-    var d = new Date();
-    hoje = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-  }
-  if (hoje >= TURMA_FIM) {
-    var bloco = document.getElementById("turma");
-    if (bloco) {
-      bloco.innerHTML =
-        '<span class="tag">TURMAS</span>' +
-        '<div class="price" style="font-size:1.4rem">Próxima turma em breve</div>' +
-        '<p>Fale com a gente e saiba a data.</p>';
-    }
-    var wa = document.getElementById("wa");
-    if (wa) {
-      wa.href = "https://wa.me/353830190576?text=" +
-        encodeURIComponent("Oi! Vim do Instagram e quero saber da próxima turma de Bar Staff.");
-    }
-    document.title = "BR Academy | Curso de Bar Staff em Dublin";
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute("content", "Curso de Bar Staff em Dublin para brasileiros, dentro de um pub de verdade. Certificado e apostila. Próxima turma em breve: fale com a gente.");
-    }
-  }
-})();
-</script>
 </body>
 </html>
